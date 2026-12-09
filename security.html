@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безопасность и проверка файла — Регламент Hassle</title>
+<meta name="description" content="Что программа делает и чего не делает, что уходит в интернет, где лежат данные и как сверить SHA-256 установщика.">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<meta property="og:title" content="Безопасность и проверка файла — Регламент">
+<meta property="og:image" content="https://fsb-helper-ru.github.io/reglament-hassle/img/home.webp">
+<meta property="og:description" content="Что программа делает и чего не делает, что уходит в интернет, где лежат данные и как сверить SHA-256 установщика.">
+</head>
+<body>
+<header class="top" id="top"><div class="wrap"><a class="brand" href="index.html" aria-label="Регламент — на главную"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2f6b"/><stop offset="1" stop-color="#2b1d5e"/></linearGradient><linearGradient id="lggd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset="1" stop-color="#c48f28"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="58" fill="url(#lgbg)"/><circle cx="128" cy="128" r="86" fill="none" stroke="url(#lggd)" stroke-width="12" stroke-dasharray="11 6.2"/><circle cx="128" cy="128" r="70" fill="url(#lggd)"/><path d="M100 82h40l20 20v72H100z" fill="#14204a"/><path d="M110 120h40M110 136h40M110 152h26" stroke="#f6dc8c" stroke-width="7" stroke-linecap="round"/></svg><span>Регламент<small>помощник ФСБ · Hassle 2.0 · 10 сервер</small></span></a>
+<nav class="links" aria-label="Разделы сайта"><a href="index.html#features">Что умеет</a><a href="install.html">Установка</a><a href="buy.html">Купить ключ</a><a href="guides.html">Гайды</a><a href="faq.html">Вопросы</a></nav>
+<a class="btn sm" href="https://github.com/fsb-helper-ru/reglament-hassle/releases/latest/download/Reglament-Hassle-Setup.exe" aria-label="Скачать для Windows"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Скачать</span></a></div></header>
+<main class="page">
+<div class="wrap"><p class="crumbs"><a href="index.html">Главная</a> › Безопасность</p><h1>Безопасность и проверка файла</h1>
+<p class="sub">Что программа делает, чего не делает и как убедиться, что скачали именно тот файл.</p>
+<div class="sec-grid">
+<div>
+<div class="card"><h2>Что программа не делает</h2><ul class="plain">
+  <li>Ничего не вводит в игру и не читает её память: текст копируется в буфер обмена, вставляете вы сами.</li>
+  <li>Не меняет файлы игры и не ставит ничего в систему: установка — в профиль пользователя, без прав администратора.</li>
+  <li>Запись экрана читает только картинку экрана и звук средствами Windows — как OBS; в игру не вмешивается.</li>
+  <li>Не отправляет ваши документы, записи и журнал: они хранятся только на вашем компьютере.</li>
+</ul></div>
+<div class="card" style="margin-top:14px"><h2>Что уходит в интернет</h2><ul class="plain">
+  <li>К этому сайту — за списком доступа, обновлениями и ответами на заявки (раз в 30–60 секунд).</li>
+  <li>К каналу заявок ntfy.sh — только когда вы отправляете заявку на ключ. Заявка и ответ зашифрованы: прочитать заявку может только владелец, ответ — только ваш компьютер.</li>
+  <li>Список доступа и обновления подписаны ключом Ed25519; обновление ставится, только если сошлись подпись и контрольная сумма файла.</li>
+</ul></div>
+<div class="card" style="margin-top:14px"><h2>Данные на компьютере</h2><ul class="plain">
+  <li>Профиль, бланки, журнал и отметки — в %APPDATA%\Reglament-Hassle, у каждого аккаунта отдельно; файлы пишутся «целиком или никак» и держат резервную копию.</li>
+  <li>Пароль хранится только в виде стойкого хэша (scrypt), сам ключ на компьютере не хранится.</li>
+  <li>Записи экрана — в «Видео → Регламент Hassle» (папку можно сменить).</li>
+</ul></div>
+</div>
+<div>
+<div class="warnbox">У файлов нет платной цифровой подписи, поэтому Windows показывает «Система Windows защитила ваш компьютер», а некоторые антивирусы предупреждают о неизвестном издателе. Это не найденный вирус, а отсутствие сертификата. Скачивайте только отсюда: <a href="https://fsb-helper-ru.github.io/reglament-hassle/">https://fsb-helper-ru.github.io/reglament-hassle/</a> — и сверяйте SHA-256.</div>
+<h2 class="h3">Контрольная сумма</h2>
+<table class="h"><tbody><tr><td><code>Reglament-Hassle-Setup.exe</code><br><small>143 МБ</small></td><td><code class="h">2cab058d53811b69bdf87b59a1b5ee8ef819c6bc59bff9daadedc99990784856</code></td></tr></tbody></table>
+<p>Как проверить: откройте PowerShell в папке со скачанным файлом и выполните</p>
+<pre>Get-FileHash .\Reglament-Hassle-Setup.exe -Algorithm SHA256</pre>
+<p class="meta">Строка Hash должна совпасть с таблицей. Тот же список — в файле <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Файл обновления, который программа скачивает сама, она проверяет так же — по подписи и сумме из <code>version.json</code>.</p>
+<h2 class="h3">Если Windows или антивирус остановили установку</h2>
+<ol class="plain">
+  <li>В окне «Система Windows защитила ваш компьютер» нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+  <li>Если антивирус убрал файл в карантин — восстановите его и добавьте в исключения, предварительно сверив SHA-256.</li>
+  <li>Сомневаетесь — напишите в <a href="index.html#support">поддержку</a> и приложите, что именно показал антивирус.</li>
+</ol>
+</div>
+</div></div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Страницы сайта"><a href="index.html">Главная</a><a href="guides.html">Гайды</a><a href="faq.html">Вопросы и ответы</a><a href="security.html">Безопасность</a><a href="changelog.html">Что нового</a><a href="https://github.com/fsb-helper-ru/reglament-hassle">GitHub</a><a href="https://github.com/fsb-helper-ru/reglament-hassle/releases">Выпуски</a></nav>
+<p><b>Регламент Hassle</b> — неофициальный игровой RP-помощник для ФСБ 10 сервера игры Hassle 2.0 (ГУ ФСБ г. Южный по Нижегородской области). Не является официальной программой игры, сервера или организации и не является юридическим источником: законы в программе — пересказ тем форума, при расхождении прав форум. Документы в программе — ролевые, юридической силы не имеют.</p>
+<p>Версия 1.0.0 от 9 декабря 2026 · <a href="SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://vk.ru/griezslav777">Поддержка ВКонтакте</a> · Шрифты Golos Text (<a href="fonts/OFL-golos-text.txt">SIL OFL</a>) и Unbounded (<a href="fonts/OFL.txt">SIL OFL</a>)</p>
+</div></footer>
+</body>
+</html>
