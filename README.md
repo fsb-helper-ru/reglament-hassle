@@ -6,4 +6,4 @@
 
 Скачать: https://github.com/fsb-helper-ru/reglament-hassle/releases/latest/download/Reglament-Hassle-Setup.exe
 
-SHA-256 установщика: `2cab058d53811b69bdf87b59a1b5ee8ef819c6bc59bff9daadedc99990784856`
+SHA-256 установщика: `d4b88e1d1303a9bef8510f13f56a1793b78d63b39f7fb5b0d588d3014d9f92fc`
